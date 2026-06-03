@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOS</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f0f4f8;
+    text-align:center;
+    padding:20px;
+}
+
+button{
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#0078d7;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+#result{
+    margin-top:20px;
+}
+
+table{
+    margin:auto;
+    border-collapse:collapse;
+    width:300px;
+    background:white;
+}
+
+th{
+    background:#0078d7;
+    color:white;
+    padding:10px;
+}
+
+td{
+    border:1px solid #ccc;
+    padding:10px;
+}
+
+.label{
+    font-weight:bold;
+    background:#f8f8f8;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>SOS計算プログラム</h2>
+
+<button type="button" onclick="myFunc()">START</button>
+
+<div id="result"></div>
+
+<script>
+
+function myFunc(){
+
+    var B  = Number(prompt("B"));
+    var S  = Number(prompt("S"));
+    var O1 = Number(prompt("O1"));
+    var O2 = Number(prompt("O2"));
+
+    var D = B - O1 - O2;
+    var E = S - D;
+
+    document.getElementById("result").innerHTML = `
+        <table>
+            <tr>
+                <th colspan="2">計算結果</th>
+            </tr>
+            <tr>
+                <td class="label">B</td>
+                <td>${B}</td>
+            </tr>
+            <tr>
+                <td class="label">S</td>
+                <td>${S}</td>
+            </tr>
+            <tr>
+                <td class="label">O1</td>
+                <td>${O1}</td>
+            </tr>
+            <tr>
+                <td class="label">O2</td>
+                <td>${O2}</td>
+            </tr>
+            <tr>
+                <td class="label">D = B-O1-O2</td>
+                <td>${D}</td>
+            </tr>
+            <tr>
+                <td class="label">E = S-D</td>
+                <td>${E}</td>
+            </tr>
+        </table>
+    `;
+}
+
+</script>
+
+</body>
+</html>
